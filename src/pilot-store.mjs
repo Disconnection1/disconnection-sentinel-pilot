@@ -1,5 +1,5 @@
 import {initStore,execute} from './store.mjs';
-import {PILOT_LIMITS} from './pilot-policy.mjs';
+import {PILOT_LIMITS,PILOT_REVISION} from './pilot-policy.mjs';
 export function initPilot(sql){
   initStore(sql);
   sql.exec('CREATE TABLE IF NOT EXISTS pilot_rpc(id INTEGER PRIMARY KEY CHECK(id=1),count INTEGER NOT NULL)');
@@ -16,6 +16,6 @@ export function executePilot(storage,node,action,input,now=Date.now,{internal=fa
   if(remaining===null)return {status:429,body:{ok:false,error:'PILOT_RPC_LIMIT'}};
   const r=execute(storage,node,action,input,now,{internal,enabled:internal,limits:PILOT_LIMITS});
   if(internal&&action==='budget'&&r.status===200)
-    r.body={...r.body,maxFrameBytes:PILOT_LIMITS.maxFrameBytes,maxRpc:PILOT_LIMITS.maxRpc,rpcRemaining:remaining};
+    r.body={...r.body,maxFrameBytes:PILOT_LIMITS.maxFrameBytes,maxRpc:PILOT_LIMITS.maxRpc,rpcRemaining:remaining,fixRevision:PILOT_REVISION};
   return r;
 }
