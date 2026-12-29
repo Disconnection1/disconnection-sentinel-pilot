@@ -1,0 +1,17 @@
+{
+  "name": "disconnection-sentinel-pilot",
+  "main": "src/pilot-index.mjs",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {
+    "PILOT_PROTOCOL": "disconnection-sentinel-pilot-4d3-v1",
+    "REPLICA_UPLOADS": "disabled"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "SENTINEL", "class_name": "PilotSentinelLease"}]
+  },
+  "migrations": [{"tag": "pilot-v1","new_sqlite_classes":["PilotSentinelLease"]}],
+  "r2_buckets": [{"binding": "REPLICA_R2", "bucket_name": "disconnection-sentinel-incrementals-pilot", "remote": false}]
+}
